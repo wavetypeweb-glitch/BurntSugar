@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order | Burnt Sugar Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F6EDD0;
+      --cream2: #EDD9A8;
+      --warm: #FBF5E6;
+      --dust: #D9C49A;
+      --caramel: #B8762C;
+      --choc: #1E0904;
+      --milk: #6B3120;
+      --gold: #C9A440;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--choc);
+      font-family: 'Lora', serif;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+
+    nav {
+      border-bottom: 5px solid var(--choc);
+      background: var(--cream);
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--choc);
+      text-decoration: none;
+    }
+    .brand em { color: var(--caramel); font-style: italic; }
+
+    .nav-btn {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border: 3px solid var(--choc);
+      background: var(--choc);
+      color: var(--cream);
+      box-shadow: 4px 4px 0 var(--caramel);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 70px 48px;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .hero {
+      position: sticky;
+      top: 32px;
+    }
+
+    .eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--caramel);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.86;
+      letter-spacing: -4px;
+      margin-bottom: 26px;
+    }
+    h1 em { color: var(--caramel); font-style: italic; }
+
+    .track-form {
+      border: 5px solid var(--choc);
+      background: var(--warm);
+      box-shadow: 8px 8px 0 var(--choc);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label span {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--milk);
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      border: 3px solid var(--choc);
+      background: var(--cream);
+      padding: 13px;
+      font: inherit;
+      outline: none;
+    }
+
+    button {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border: 3px solid var(--choc);
+      background: var(--choc);
+      color: var(--cream);
+      box-shadow: 5px 5px 0 var(--caramel);
+      cursor: pointer;
+    }
+
+    .track-panel {
+      border: 5px solid var(--choc);
+      background: var(--warm);
+      box-shadow: 8px 8px 0 var(--choc);
+      min-height: 520px;
+    }
+
+    .track-head {
+      background: var(--cream2);
+      border-bottom: 4px solid var(--choc);
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .order-id {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 3rem;
+      line-height: 0.9;
+      letter-spacing: -2px;
+    }
+
+    .eta {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--caramel);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .live-status {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--milk);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--caramel);
+      box-shadow: 0 0 0 5px rgba(184, 118, 44, 0.16);
+    }
+
+    .track-body {
+      padding: 30px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      color: var(--milk);
+    }
+
+    .dot {
+      width: 34px; height: 34px;
+      border: 3px solid var(--choc);
+      background: var(--cream);
+      box-shadow: 3px 3px 0 var(--choc);
+    }
+
+    .step.active .dot,
+    .step.done .dot {
+      background: var(--caramel);
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--choc);
+      margin-bottom: 5px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .detail {
+      border-left: 4px solid var(--caramel);
+      padding-left: 14px;
+      color: var(--milk);
+      line-height: 1.55;
+    }
+
+    .detail strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--choc);
+      margin-bottom: 4px;
+    }
+
+    .empty {
+      padding: 30px;
+      color: var(--milk);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; padding: 42px 22px; }
+      .hero { position: static; }
+      .detail-grid { grid-template-columns: 1fr; }
+      nav { padding: 16px 22px; }
+      .track-head { flex-direction: column; }
+      .eta { text-align: left; }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .nav-btn { width: 100%; text-align: center; }
+      main { padding: 34px 18px; gap: 28px; }
+      h1 { font-size: clamp(3.6rem, 18vw, 4.8rem); letter-spacing: -3px; }
+      .track-form, .track-panel { box-shadow: 5px 5px 0 var(--choc); }
+      .track-head, .track-body, .empty { padding: 22px; }
+      h2 { font-size: 2.35rem; }
+      .step { grid-template-columns: 34px 1fr; }
+      .dot { width: 28px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="burnt-sugar-bakery.html">BURNT <em>Sugar</em></a>
+    <a class="nav-btn" href="burnt-sugar-order.html">Order More</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">live bakery tracking</p>
+      <h1>Track<br><em>Order</em></h1>
+      <form class="track-form" id="trackForm">
+        <label>
+          <span>Order ID</span>
+          <input id="orderIdInput" placeholder="BS-20260510-0001" required>
+        </label>
+        <button type="submit">Track Now</button>
+      </form>
+    </section>
+
+    <section class="track-panel" id="trackPanel">
+      <div class="empty">Enter your order ID to see preparation status, ETA, delivery/pickup details, and payment status.</div>
+    </section>
+  </main>
+
+  <script src="burnt-sugar-api.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderIdInput = document.getElementById('orderIdInput');
+    const trackForm = document.getElementById('trackForm');
+    const trackPanel = document.getElementById('trackPanel');
+    let orderEvents = null;
+    let fallbackTimer = null;
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      }[char]));
+    }
+
+    function formatEta(value) {
+      if (!value) return 'Updating';
+      const diff = Math.max(0, Math.round((new Date(value).getTime() - Date.now()) / 60000));
+      return diff <= 1 ? 'Almost ready' : `${diff} min`;
+    }
+
+    function formatLiveTime() {
+      return new Date().toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function renderTracking(data) {
+      const { order, progress } = data;
+      trackPanel.innerHTML = `
+        <div class="track-head">
+          <div>
+            <div class="order-id">${escapeHtml(order.id)} · ${escapeHtml(order.status)}</div>
+            <h2>${escapeHtml(order.customer.name)}</h2>
+            <div class="live-status"><span class="live-dot"></span>Live update ${escapeHtml(formatLiveTime())}</div>
+          </div>
+          <div class="eta">${formatEta(progress.etaAt)}</div>
+        </div>
+        <div class="track-body">
+          <div class="steps">
+            ${progress.steps.map((step, index) => `
+              <div class="step ${index < progress.currentStep ? 'done' : ''} ${index === progress.currentStep ? 'active' : ''}">
+                <div class="dot"></div>
+                <div>
+                  <div class="step-title">${escapeHtml(step)}</div>
+                  <p>${index <= progress.currentStep ? 'Updated by bakery admin.' : 'Waiting for the next update.'}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="detail-grid">
+            <div class="detail"><strong>Items</strong>${order.items.map(item => `${escapeHtml(item.name)} x ${item.qty}`).join('<br>')}</div>
+            <div class="detail"><strong>Payment</strong>${escapeHtml(order.payment.method)} · ${escapeHtml(order.payment.status)}</div>
+            <div class="detail"><strong>${escapeHtml(order.fulfillmentType)}</strong>${escapeHtml(order.delivery.address || 'Pickup from Burnt Sugar Bakery')}</div>
+            <div class="detail"><strong>Notes</strong>${escapeHtml(order.delivery.notes || 'No notes')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadOrder(orderId, options = {}) {
+      try {
+        if (!options.quiet) trackPanel.innerHTML = '<div class="empty">Loading your order...</div>';
+        const data = await window.BurntSugarApi.getOrder(orderId);
+        renderTracking(data);
+      } catch (error) {
+        trackPanel.innerHTML = `<div class="empty">${escapeHtml(error.message || 'Order not found')}</div>`;
+      }
+    }
+
+    function stopLiveTracking() {
+      if (orderEvents) {
+        orderEvents.close();
+        orderEvents = null;
+      }
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+    }
+
+    function startPolling(orderId) {
+      if (fallbackTimer) clearInterval(fallbackTimer);
+      loadOrder(orderId, { quiet: true });
+      fallbackTimer = setInterval(() => loadOrder(orderId, { quiet: true }), 5000);
+    }
+
+    function startLiveTracking(orderId) {
+      stopLiveTracking();
+      loadOrder(orderId);
+      if (!window.EventSource) {
+        startPolling(orderId);
+        return;
+      }
+      orderEvents = new EventSource(`/api/orders/${encodeURIComponent(orderId)}/events`);
+      orderEvents.addEventListener('order', event => {
+        try {
+          renderTracking(JSON.parse(event.data));
+        } catch (error) {
+          console.warn(error);
+        }
+      });
+      orderEvents.onerror = () => {
+        if (orderEvents) {
+          orderEvents.close();
+          orderEvents = null;
+        }
+        startPolling(orderId);
+      };
+    }
+
+    trackForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const orderId = orderIdInput.value.trim();
+      if (orderId) {
+        history.replaceState(null, '', `?order=${encodeURIComponent(orderId)}`);
+        startLiveTracking(orderId);
+      }
+    });
+
+    if (params.get('order')) {
+      orderIdInput.value = params.get('order');
+      startLiveTracking(params.get('order'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: burnt-sugar-bakery
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: bruntsugar
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_PHONE
+        sync: false
+      - key: OTP_SECRET
+        sync: false
+      - key: STORE_NAME
+        value: Burnt Sugar Bakery
+      - key: DIRECT_UPI_ID
+        value: 8827688563@fam

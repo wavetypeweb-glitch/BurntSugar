@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burnt Sugar Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FFF4DF;
+      --warm: #F5D9A8;
+      --caramel: #B8762C;
+      --gold: #E7A93B;
+      --choc: #2A0F08;
+      --dust: #6E4D38;
+      --milk: #FCE8C5;
+      --white: #FFFBF2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--choc);
+      font-family: 'Inter', sans-serif;
+    }
+
+    nav {
+      background: var(--cream);
+      border-bottom: 4px solid var(--choc);
+      padding: 16px clamp(18px, 5vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: var(--choc);
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+
+    .brand em { color: var(--caramel); font-style: italic; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    a, button { font: inherit; }
+
+    .link-btn, .logout-btn {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 3px solid var(--choc);
+      padding: 10px 16px;
+      color: var(--choc);
+      background: transparent;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--caramel);
+    }
+
+    .logout-btn {
+      background: var(--choc);
+      color: var(--cream);
+    }
+
+    main {
+      width: min(1080px, calc(100% - 32px));
+      margin: 42px auto 64px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 4px solid var(--caramel);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5.7rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .status {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel, .order-card {
+      background: var(--white);
+      border: 4px solid var(--choc);
+      box-shadow: 6px 6px 0 var(--caramel);
+    }
+
+    .panel { padding: 24px; }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border: 4px solid var(--choc);
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      box-shadow: 4px 4px 0 var(--choc);
+    }
+
+    .label {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.66rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 5px;
+    }
+
+    .value {
+      font-weight: 700;
+      margin-bottom: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .orders {
+      display: grid;
+      gap: 16px;
+    }
+
+    .order-card { padding: 20px; }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .order-id {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1.2px;
+    }
+
+    .order-date, .order-meta {
+      color: var(--dust);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .order-status {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      background: var(--milk);
+      border: 2px solid var(--choc);
+      padding: 8px 10px;
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    .order-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .chip {
+      background: var(--cream);
+      border: 2px solid var(--caramel);
+      padding: 7px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .track-link {
+      display: inline-block;
+      color: var(--choc);
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 2px solid var(--caramel);
+    }
+
+    .empty {
+      border: 3px dashed var(--caramel);
+      padding: 22px;
+      background: var(--milk);
+      color: var(--dust);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .page-head { display: block; }
+      .status { margin-top: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .order-top { display: block; }
+      .order-status { display: inline-block; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="burnt-sugar-bakery.html">BURNT <em>Sugar</em></a>
+    <div class="nav-actions">
+      <a class="link-btn" href="burnt-sugar-bakery.html">Bakery</a>
+      <button class="logout-btn" id="logoutButton" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <div>
+        <p class="status" id="accountStatus">Loading account</p>
+        <h1>Your Account</h1>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel" aria-label="Customer details">
+        <div class="avatar" id="accountAvatar">U</div>
+        <span class="label">Name</span>
+        <div class="value" id="customerName">-</div>
+        <span class="label">Phone</span>
+        <div class="value" id="customerPhone">-</div>
+        <span class="label">Email</span>
+        <div class="value" id="customerEmail">-</div>
+      </section>
+
+      <section aria-label="Previous orders">
+        <h2 class="section-title">Previous Orders</h2>
+        <div class="orders" id="ordersList">
+          <div class="empty">Loading your saved orders...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="burnt-sugar-api.js"></script>
+  <script>
+    const accountStatus = document.getElementById('accountStatus');
+    const accountAvatar = document.getElementById('accountAvatar');
+    const customerName = document.getElementById('customerName');
+    const customerPhone = document.getElementById('customerPhone');
+    const customerEmail = document.getElementById('customerEmail');
+    const ordersList = document.getElementById('ordersList');
+    const logoutButton = document.getElementById('logoutButton');
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      }[char]));
+    }
+
+    function normalizePhone(value) {
+      return String(value || '').replace(/\D/g, '').slice(-10);
+    }
+
+    function getInitials(customer) {
+      const name = String(customer?.name || '').trim();
+      if (name) {
+        return name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+      }
+      const phone = normalizePhone(customer?.phone || '');
+      return phone ? phone.slice(-2) : 'U';
+    }
+
+    function formatPrice(value) {
+      return '\u20B9' + Number(value || 0).toLocaleString('en-IN');
+    }
+
+    function formatDate(value) {
+      if (!value) return 'Not set yet';
+      return new Date(value).toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function clearLoginAndGo() {
+      localStorage.removeItem('burntSugarAuthToken');
+      localStorage.removeItem('burntSugarCustomer');
+      window.location.href = 'burnt-sugar-login.html?redirect=burnt-sugar-account.html';
+    }
+
+    function renderCustomer(customer) {
+      accountAvatar.textContent = getInitials(customer);
+      customerName.textContent = customer.name || 'Guest Customer';
+      customerPhone.textContent = customer.phone || '-';
+      customerEmail.textContent = customer.email || 'Not added';
+      accountStatus.textContent = 'Logged in';
+    }
+
+    function renderOrders(orders) {
+      if (!orders.length) {
+        ordersList.innerHTML = '<div class="empty">No previous orders yet. Your new orders will appear here after checkout.</div>';
+        return;
+      }
+
+      ordersList.innerHTML = orders.map(order => `
+        <article class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="order-id">${escapeHtml(order.id)}</div>
+              <div class="order-date">${escapeHtml(formatDate(order.createdAt))}</div>
+            </div>
+            <div class="order-status">${escapeHtml(order.status || 'New')}</div>
+          </div>
+          <div class="order-meta">
+            Payment: ${escapeHtml(order.payment?.method || 'Payment')} / ${escapeHtml(order.payment?.status || 'Pending')}<br>
+            Total: ${formatPrice(order.total)}
+          </div>
+          <div class="order-items">
+            ${(order.items || []).map(item => `<span class="chip">${escapeHtml(item.name)} x ${Number(item.qty || 1)}</span>`).join('')}
+          </div>
+          <a class="track-link" href="burnt-sugar-track.html?order=${encodeURIComponent(order.id)}">Track Order</a>
+        </article>
+      `).join('');
+    }
+
+    async function loadAccount() {
+      const token = localStorage.getItem('burntSugarAuthToken');
+      if (!token) {
+        clearLoginAndGo();
+        return;
+      }
+
+      try {
+        const account = await window.BurntSugarApi.getMe();
+        localStorage.setItem('burntSugarCustomer', JSON.stringify(account.customer));
+        renderCustomer(account.customer);
+        renderOrders(account.orders || []);
+      } catch (error) {
+        if (error.status === 401) {
+          clearLoginAndGo();
+          return;
+        }
+        accountStatus.textContent = 'Could not load account';
+        ordersList.innerHTML = '<div class="empty">Could not load account details. Check that the backend is running.</div>';
+      }
+    }
+
+    logoutButton.addEventListener('click', async () => {
+      logoutButton.disabled = true;
+      logoutButton.textContent = 'Logging out';
+      try {
+        if (window.BurntSugarApi?.logout) await window.BurntSugarApi.logout();
+      } catch (error) {
+        console.warn(error);
+      } finally {
+        localStorage.removeItem('burntSugarAuthToken');
+        localStorage.removeItem('burntSugarCustomer');
+        window.location.href = 'burnt-sugar-bakery.html';
+      }
+    });
+
+    loadAccount();
+  </script>
+</body>
+</html>

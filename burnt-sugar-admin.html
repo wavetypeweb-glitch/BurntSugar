@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin App | Burnt Sugar Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F6EDD0;
+      --cream2: #EDD9A8;
+      --warm: #FBF5E6;
+      --dust: #D9C49A;
+      --caramel: #B8762C;
+      --choc: #1E0904;
+      --milk: #6B3120;
+      --gold: #C9A440;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--choc);
+      font-family: 'Lora', serif;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+
+    a { color: inherit; }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--choc);
+      color: var(--cream);
+      border-right: 5px solid var(--caramel);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .admin-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.9rem;
+      line-height: 0.86;
+      letter-spacing: -2px;
+    }
+    .admin-brand em { color: var(--caramel); font-style: italic; }
+
+    .admin-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--dust);
+      line-height: 1.25;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .side-nav a,
+    .side-action {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--cream);
+      border: 3px solid var(--milk);
+      padding: 12px 14px;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .side-nav a:hover,
+    .side-action:hover {
+      background: var(--caramel);
+      color: var(--choc);
+      transform: translate(-2px, -2px);
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--milk);
+      line-height: 1.7;
+    }
+
+    main {
+      padding: 36px 42px 70px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: flex-end;
+      padding-bottom: 30px;
+      border-bottom: 5px solid var(--choc);
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 6vw, 6.4rem);
+      line-height: 0.88;
+      letter-spacing: -4px;
+    }
+    h1 em, h2 em { color: var(--caramel); font-style: italic; }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .admin-btn {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 11px 16px;
+      border: 3px solid var(--choc);
+      background: var(--choc);
+      color: var(--cream);
+      box-shadow: 4px 4px 0 var(--caramel);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .admin-btn:hover { background: var(--caramel); color: var(--choc); transform: translate(-2px, -2px); }
+    .admin-btn.light { background: var(--cream); color: var(--choc); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .stat-card {
+      background: var(--warm);
+      border: 4px solid var(--choc);
+      box-shadow: 6px 6px 0 var(--choc);
+      padding: 24px;
+    }
+
+    .stat-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--milk);
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--caramel);
+    }
+
+    .panel {
+      border: 5px solid var(--choc);
+      background: var(--warm);
+      box-shadow: 8px 8px 0 var(--choc);
+      margin-bottom: 34px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      border-bottom: 4px solid var(--choc);
+      background: var(--cream2);
+      padding: 26px;
+    }
+
+    .panel-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: 0.9;
+      letter-spacing: -2px;
+    }
+
+    .panel-note {
+      color: var(--milk);
+      line-height: 1.65;
+      max-width: 420px;
+      text-align: right;
+    }
+
+    .panel-body { padding: 26px; }
+
+    .admin-alerts {
+      display: grid;
+      gap: 12px;
+      margin: -12px 0 34px;
+    }
+
+    .admin-alert {
+      border: 3px solid var(--choc);
+      background: var(--cream2);
+      box-shadow: 5px 5px 0 var(--caramel);
+      padding: 16px 18px;
+      color: var(--milk);
+      line-height: 1.55;
+    }
+
+    .admin-alert strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--choc);
+      margin-bottom: 5px;
+    }
+
+    .empty {
+      border: 3px solid var(--choc);
+      background: var(--cream);
+      padding: 20px;
+      color: var(--milk);
+      line-height: 1.7;
+    }
+
+    .orders-list {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .order-card {
+      border: 4px solid var(--choc);
+      background: var(--cream);
+      box-shadow: 5px 5px 0 var(--choc);
+      padding: 20px;
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      border-bottom: 3px solid var(--dust);
+      padding-bottom: 16px;
+    }
+
+    .order-id {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+
+    .order-customer {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-top: 6px;
+    }
+
+    .order-total {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--caramel);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .detail-box {
+      border-left: 4px solid var(--caramel);
+      padding-left: 12px;
+      color: var(--milk);
+      line-height: 1.55;
+      min-width: 0;
+    }
+
+    .detail-box strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--choc);
+      margin-bottom: 4px;
+    }
+
+    .order-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .order-chip {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border: 2px solid var(--choc);
+      background: var(--warm);
+    }
+
+    .order-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .admin-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .admin-field span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--milk);
+    }
+
+    .admin-field input,
+    .admin-field select,
+    .admin-field textarea {
+      width: 100%;
+      border: 2.5px solid var(--choc);
+      background: var(--cream);
+      color: var(--choc);
+      font: inherit;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .item-card {
+      border: 4px solid var(--choc);
+      background: var(--cream);
+      box-shadow: 5px 5px 0 var(--choc);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .item-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      line-height: 1.05;
+    }
+
+    .item-meta {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+
+    .item-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .small-btn {
+      border: 2.5px solid var(--choc);
+      background: var(--choc);
+      color: var(--cream);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 9px 10px;
+      cursor: pointer;
+    }
+    .small-btn.remove { background: var(--cream); color: var(--choc); }
+
+    .item-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 24px;
+      border: 4px solid var(--choc);
+      background: var(--cream2);
+      padding: 18px;
+    }
+
+    .payments-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--cream);
+      border: 4px solid var(--choc);
+    }
+
+    .payments-table th,
+    .payments-table td {
+      border-bottom: 2px solid var(--dust);
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .payments-table th {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+
+    .data-box {
+      width: 100%;
+      min-height: 260px;
+      border: 4px solid var(--choc);
+      background: var(--cream);
+      color: var(--choc);
+      font-family: Consolas, 'Courier New', monospace;
+      padding: 16px;
+      resize: vertical;
+      outline: none;
+    }
+
+    @media (max-width: 1100px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .stats-grid, .inventory-grid { grid-template-columns: repeat(2, 1fr); }
+      .detail-grid, .item-form { grid-template-columns: 1fr; }
+      .panel-note, .order-total { text-align: left; }
+    }
+
+    @media (max-width: 700px) {
+      main { padding: 24px clamp(18px, 5vw, 28px) 50px; }
+      .sidebar {
+        padding: 26px clamp(18px, 5vw, 28px);
+        gap: 22px;
+      }
+      .admin-brand { font-size: 2.45rem; }
+      .side-nav {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .side-nav::-webkit-scrollbar { display: none; }
+      .side-nav a {
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
+      .topbar, .panel-head, .order-top { flex-direction: column; align-items: flex-start; }
+      h1 { font-size: clamp(3.3rem, 17vw, 4.8rem); }
+      .top-actions { justify-content: flex-start; width: 100%; }
+      .admin-btn { width: 100%; text-align: center; }
+      .stats-grid, .inventory-grid, .order-controls { grid-template-columns: 1fr; }
+      .stat-card, .panel-body, .panel-head { padding: clamp(20px, 5vw, 28px); }
+      .panel { box-shadow: 5px 5px 0 var(--choc); }
+      .panel-head h2 { font-size: 2.75rem; }
+      .panel-note { text-align: left; }
+      .order-card, .item-card {
+        box-shadow: 4px 4px 0 var(--choc);
+        padding: clamp(18px, 5vw, 24px);
+      }
+      .detail-grid,
+      .item-card .detail-grid { grid-template-columns: 1fr !important; }
+      .payments-table { display: block; overflow-x: auto; }
+      .data-box { min-height: 220px; font-size: 0.78rem; }
+    }
+
+    @media (max-width: 420px) {
+      .admin-brand { font-size: 2.2rem; }
+      h1 { letter-spacing: -3px; }
+      .stat-value { font-size: 2.1rem; }
+      .order-customer { font-size: 1.18rem; }
+      .small-btn { padding: 9px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="admin-brand">ADMIN<br><em>App</em></div>
+        <p class="admin-sub">All orders, stock, delivery, and payments in one place.</p>
+      </div>
+      <nav class="side-nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#orders">Orders</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#payments">Payments</a>
+        <a href="#data">Data Export</a>
+        <a href="burnt-sugar-order.html">Customer App</a>
+      </nav>
+      <button class="side-action" id="refreshBtn" type="button">Refresh Data</button>
+      <p class="sidebar-foot">Local admin data now. Backend-ready schema later.</p>
+    </aside>
+
+    <main id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Burnt Sugar Control Room</p>
+          <h1>Bakery<br><em>Admin</em></h1>
+        </div>
+        <div class="top-actions">
+          <a class="admin-btn light" href="burnt-sugar-bakery.html">Home Page</a>
+          <a class="admin-btn" href="burnt-sugar-order.html">Order App</a>
+        </div>
+      </header>
+
+      <section class="admin-alerts" id="adminAlerts" aria-live="polite"></section>
+
+      <section class="stats-grid" aria-label="Admin stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="statOrders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New Orders</div>
+          <div class="stat-value" id="statNew">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-value" id="statRevenue">&#8377;0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Low Stock</div>
+          <div class="stat-value" id="statLowStock">0</div>
+        </div>
+      </section>
+
+      <section class="panel" id="payment-review">
+        <div class="panel-head">
+          <h2>FamPay<br><em>Review</em></h2>
+          <p class="panel-note">Check the UTR in your FamPay app. Confirming creates the real order and marks payment as paid.</p>
+        </div>
+        <div class="panel-body">
+          <div class="orders-list" id="paymentReviewList"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="orders">
+        <div class="panel-head">
+          <h2>Order<br><em>Desk</em></h2>
+          <p class="panel-note">See who ordered, what they ordered, pickup or delivery location, payment method, and current order state.</p>
+        </div>
+        <div class="panel-body">
+          <div class="orders-list" id="ordersList"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="inventory">
+        <div class="panel-head">
+          <h2>Store<br><em>Items</em></h2>
+          <p class="panel-note">Add new bakery items, update prices or stock, mark active/sold out, and remove products.</p>
+        </div>
+        <div class="panel-body">
+          <form class="item-form" id="itemForm">
+            <label class="admin-field">
+              <span>Item Name</span>
+              <input id="itemName" required>
+            </label>
+            <label class="admin-field">
+              <span>Category</span>
+              <input id="itemCategory" required>
+            </label>
+            <label class="admin-field">
+              <span>Price</span>
+              <input id="itemPrice" type="number" min="0" required>
+            </label>
+            <label class="admin-field">
+              <span>Stock</span>
+              <input id="itemStock" type="number" min="0" required>
+            </label>
+            <button class="admin-btn" type="submit">Add Item</button>
+          </form>
+          <div class="inventory-grid" id="inventoryList"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="payments">
+        <div class="panel-head">
+          <h2>Payment<br><em>Details</em></h2>
+          <p class="panel-note">Track payment method, amount, and status. Do not store raw card numbers here.</p>
+        </div>
+        <div class="panel-body">
+          <div id="paymentsWrap"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="data">
+        <div class="panel-head">
+          <h2>Backend<br><em>Ready</em></h2>
+          <p class="panel-note">Export the whole app data as JSON. This shape can become your database schema or API response later.</p>
+        </div>
+        <div class="panel-body">
+          <div class="top-actions" style="justify-content:flex-start; margin-bottom:18px;">
+            <button class="admin-btn" id="exportBtn" type="button">Refresh JSON</button>
+            <button class="admin-btn light" id="resetBtn" type="button">Reset Demo Data</button>
+          </div>
+          <textarea class="data-box" id="dataExport" readonly></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="burnt-sugar-api.js"></script>
+  <script>
+    const orderStatuses = ['New', 'Payment Pending', 'Payment Failed', 'Confirmed', 'Preparing', 'Ready', 'Out For Delivery', 'Completed', 'Cancelled'];
+    const paymentStatuses = ['Pending', 'Paid', 'Failed', 'Refunded'];
+
+    const statOrders = document.getElementById('statOrders');
+    const statNew = document.getElementById('statNew');
+    const statRevenue = document.getElementById('statRevenue');
+    const statLowStock = document.getElementById('statLowStock');
+    const ordersList = document.getElementById('ordersList');
+    const paymentReviewList = document.getElementById('paymentReviewList');
+    const inventoryList = document.getElementById('inventoryList');
+    const paymentsWrap = document.getElementById('paymentsWrap');
+    const dataExport = document.getElementById('dataExport');
+    const itemForm = document.getElementById('itemForm');
+    const adminAlerts = document.getElementById('adminAlerts');
+
+    function formatPrice(value) {
+      return '\u20B9' + Number(value || 0).toLocaleString('en-IN');
+    }
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      }[char]));
+    }
+
+    function formatDate(value) {
+      if (!value) return 'Not set';
+      return new Date(value).toLocaleString('en-IN', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+    }
+
+    function optionList(options, selected) {
+      return options.map(option => (
+        `<option value="${escapeHtml(option)}" ${option === selected ? 'selected' : ''}>${escapeHtml(option)}</option>`
+      )).join('');
+    }
+
+    function renderStats(data) {
+      const completedRevenue = data.orders
+        .filter(order => order.status !== 'Cancelled')
+        .reduce((sum, order) => sum + Number(order.total || 0), 0);
+
+      statOrders.textContent = data.orders.length;
+      statNew.textContent = data.orders.filter(order => order.status === 'New').length;
+      statRevenue.textContent = formatPrice(completedRevenue);
+      statLowStock.textContent = data.items.filter(item => Number(item.stock || 0) <= 10).length;
+    }
+
+    function renderNotifications(data) {
+      const notifications = (data.notifications || []).slice(0, 4);
+      if (!notifications.length) {
+        adminAlerts.innerHTML = '';
+        return;
+      }
+      adminAlerts.innerHTML = notifications.map(notification => `
+        <div class="admin-alert">
+          <strong>${escapeHtml(notification.type === 'payment.confirmed' ? 'Payment Confirmed' : 'Admin Message')}</strong>
+          ${escapeHtml(notification.message)}
+          <br><small>${escapeHtml(formatDate(notification.createdAt))}</small>
+        </div>
+      `).join('');
+    }
+
+    function renderOrders(data) {
+      if (!data.orders.length) {
+        ordersList.innerHTML = '<div class="empty">No orders yet. Place an order from the customer app and it will appear here.</div>';
+        return;
+      }
+
+      ordersList.innerHTML = data.orders.map(order => `
+        <article class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="order-id">${escapeHtml(order.id)} · ${escapeHtml(order.source || 'Customer App')}</div>
+              <div class="order-customer">${escapeHtml(order.customer.name)}</div>
+            </div>
+            <div class="order-total">${formatPrice(order.total)}</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <strong>Customer</strong>
+              ${escapeHtml(order.customer.phone || 'No phone')}<br>
+              ${escapeHtml(order.customer.email || 'No email')}
+            </div>
+            <div class="detail-box">
+              <strong>${escapeHtml(order.fulfillmentType || 'pickup')}</strong>
+              ${escapeHtml(order.delivery.address || data.settings.pickupAddress)}<br>
+              ${escapeHtml(order.delivery.notes || 'No notes')}
+            </div>
+            <div class="detail-box">
+              <strong>Payment</strong>
+              ${escapeHtml(order.payment.method)} · ${escapeHtml(order.payment.status)}<br>
+              ETA ${order.delivery.etaMinutes || 30} min · ${formatDate(order.delivery.etaAt)}
+            </div>
+          </div>
+          <div class="order-items">
+            ${order.items.map(item => `<span class="order-chip">${escapeHtml(item.name)} x ${item.qty}</span>`).join('')}
+          </div>
+          <div class="order-controls">
+            <label class="admin-field">
+              <span>Order Status</span>
+              <select data-order-status="${escapeHtml(order.id)}">${optionList(orderStatuses, order.status)}</select>
+            </label>
+            <label class="admin-field">
+              <span>Payment Status</span>
+              <select data-payment-status="${escapeHtml(order.id)}">${optionList(paymentStatuses, order.payment.status)}</select>
+            </label>
+            <label class="admin-field">
+              <span>ETA Minutes</span>
+              <input type="number" min="5" max="180" value="${Number(order.delivery.etaMinutes || 30)}" data-order-eta="${escapeHtml(order.id)}">
+            </label>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPaymentReviews(data) {
+      const reviews = (data.paymentIntents || []).filter(intent => intent.provider === 'FamPay' && intent.status !== 'Rejected');
+      if (!reviews.length) {
+        paymentReviewList.innerHTML = '<div class="empty">No FamPay payments waiting for review.</div>';
+        return;
+      }
+
+      paymentReviewList.innerHTML = reviews.map(intent => {
+        const order = intent.order || {};
+        return `
+          <article class="order-card">
+            <div class="order-top">
+              <div>
+                <div class="order-id">${escapeHtml(intent.id)} Â· FamPay submitted</div>
+                <div class="order-customer">${escapeHtml(order.customer?.name || 'Guest Customer')}</div>
+              </div>
+              <div class="order-total">${formatPrice(intent.amount)}</div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <strong>Customer</strong>
+                ${escapeHtml(order.customer?.phone || 'No phone')}<br>
+                ${escapeHtml(order.customer?.email || 'No email')}
+              </div>
+              <div class="detail-box">
+                <strong>FamPay UTR</strong>
+                ${escapeHtml(intent.utr || order.payment?.providerPaymentId || 'Not provided')}<br>
+                ${escapeHtml(intent.upiId || order.payment?.upiId || '')}
+              </div>
+              <div class="detail-box">
+                <strong>Submitted</strong>
+                ${formatDate(intent.createdAt)}
+              </div>
+            </div>
+            <div class="order-items">
+              ${(order.items || []).map(item => `<span class="order-chip">${escapeHtml(item.name)} x ${item.qty}</span>`).join('')}
+            </div>
+            <div class="item-actions">
+              <button class="small-btn" type="button" data-fampay-confirm="${escapeHtml(intent.id)}">Confirm Payment</button>
+              <button class="small-btn remove" type="button" data-fampay-reject="${escapeHtml(intent.id)}">Reject</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderInventory(data) {
+      inventoryList.innerHTML = data.items.map(item => `
+        <article class="item-card">
+          <div class="item-meta">${escapeHtml(item.category)} · ${escapeHtml(item.status)}</div>
+          <h3>${escapeHtml(item.name)}</h3>
+          <div class="detail-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="detail-box"><strong>Price</strong>${formatPrice(item.price)}</div>
+            <div class="detail-box"><strong>Stock</strong>${Number(item.stock || 0)}</div>
+          </div>
+          <label class="admin-field">
+            <span>Status</span>
+            <select data-item-status="${escapeHtml(item.id)}">
+              <option value="active" ${item.status === 'active' ? 'selected' : ''}>Active</option>
+              <option value="sold-out" ${item.status === 'sold-out' ? 'selected' : ''}>Sold Out</option>
+              <option value="hidden" ${item.status === 'hidden' ? 'selected' : ''}>Hidden</option>
+            </select>
+          </label>
+          <div class="item-actions">
+            <button class="small-btn" type="button" data-stock-plus="${escapeHtml(item.id)}">+ Stock</button>
+            <button class="small-btn remove" type="button" data-remove-item="${escapeHtml(item.id)}">Remove</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPayments(data) {
+      if (!data.payments.length) {
+        paymentsWrap.innerHTML = '<div class="empty">No payments recorded yet.</div>';
+        return;
+      }
+
+      paymentsWrap.innerHTML = `
+        <table class="payments-table">
+          <thead>
+            <tr>
+              <th>Payment</th>
+              <th>Order</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Amount</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.payments.map(payment => `
+              <tr>
+                <td>${escapeHtml(payment.id)}</td>
+                <td>${escapeHtml(payment.orderId)}</td>
+                <td>${escapeHtml(payment.method)}</td>
+                <td>${escapeHtml(payment.status)}</td>
+                <td>${formatPrice(payment.amount)}</td>
+                <td>${formatDate(payment.createdAt)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderExport(data) {
+      dataExport.value = JSON.stringify(data, null, 2);
+    }
+
+    let currentData = null;
+
+    async function render() {
+      try {
+        const data = await window.BurntSugarApi.getAdminData();
+        currentData = data;
+        renderStats(data);
+        renderNotifications(data);
+        renderPaymentReviews(data);
+        renderOrders(data);
+        renderInventory(data);
+        renderPayments(data);
+        renderExport(data);
+      } catch (error) {
+        ordersList.innerHTML = `<div class="empty">${escapeHtml(error.message || 'Backend is not reachable. Run npm start first.')}</div>`;
+      }
+    }
+
+    document.addEventListener('change', async event => {
+      const orderId = event.target.dataset.orderStatus;
+      const paymentId = event.target.dataset.paymentStatus;
+      const itemId = event.target.dataset.itemStatus;
+
+      if (orderId) {
+        const etaInput = document.querySelector(`[data-order-eta="${CSS.escape(orderId)}"]`);
+        await window.BurntSugarApi.updateOrderStatus(orderId, event.target.value, etaInput?.value);
+        await render();
+      }
+
+      if (paymentId) {
+        await window.BurntSugarApi.updatePaymentStatus(paymentId, event.target.value);
+        await render();
+      }
+
+      if (itemId) {
+        const item = currentData?.items.find(current => current.id === itemId);
+        if (item) {
+          await window.BurntSugarApi.saveItem({ ...item, status: event.target.value });
+          await render();
+        }
+      }
+    });
+
+    document.addEventListener('click', async event => {
+      const stockId = event.target.dataset.stockPlus;
+      const removeId = event.target.dataset.removeItem;
+      const famPayConfirmId = event.target.dataset.fampayConfirm;
+      const famPayRejectId = event.target.dataset.fampayReject;
+
+      if (famPayConfirmId) {
+        await window.BurntSugarApi.confirmFamPayIntent(famPayConfirmId);
+        await render();
+      }
+
+      if (famPayRejectId) {
+        await window.BurntSugarApi.rejectFamPayIntent(famPayRejectId);
+        await render();
+      }
+
+      if (stockId) {
+        const item = currentData?.items.find(current => current.id === stockId);
+        if (item) {
+          await window.BurntSugarApi.saveItem({ ...item, stock: Number(item.stock || 0) + 1 });
+          await render();
+        }
+      }
+
+      if (removeId) {
+        await window.BurntSugarApi.removeItem(removeId);
+        await render();
+      }
+    });
+
+    itemForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      await window.BurntSugarApi.saveItem({
+        name: document.getElementById('itemName').value,
+        category: document.getElementById('itemCategory').value,
+        price: document.getElementById('itemPrice').value,
+        stock: document.getElementById('itemStock').value,
+        status: 'active'
+      });
+      itemForm.reset();
+      await render();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', render);
+    document.getElementById('exportBtn').addEventListener('click', render);
+    document.getElementById('resetBtn').addEventListener('click', async () => {
+      await window.BurntSugarApi.resetData();
+      await render();
+    });
+
+    render();
+    setInterval(render, 8000);
+  </script>
+</body>
+</html>
